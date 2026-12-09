@@ -1,10 +1,18 @@
-# Prod override: frontend joins the host Caddy network; no host ports are published.
+# Prod override: frontend joins the host Caddy network edge-family; no host ports are published.
 services:
+  backend:
+    security_opt: [no-new-privileges:true]
+    cap_drop: [ALL]
+  scheduler:
+    security_opt: [no-new-privileges:true]
+    cap_drop: [ALL]
   frontend:
+    security_opt: [no-new-privileges:true]
     networks:
       - default
       - caddy-vps
 
 networks:
   caddy-vps:
+    name: edge-family
     external: true
